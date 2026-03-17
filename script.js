@@ -4,7 +4,8 @@ const contactList = [
   { name: "יצחק כהן", phone: "052-9876543" },
   { name: "משה ישראלי", phone: "054-1112223" },
   { name: "דוד מזרחי", phone: "053-4445556" },
-  { name: "שמואל פרץ", phone: "058-7778889" }
+  { name: "שמואל פרץ", phone: "058-7778889" },
+
 ];
 
 const el = {
@@ -25,6 +26,7 @@ el.form.addEventListener('submit', (ev) => {
     contactList.push(newcontactP);
 
 el.form.reset();
+PrintArray();
 });
 
 
@@ -36,4 +38,14 @@ function checkTel(event)
 
 }
 
+function PrintArray()
+{
+    let ul = document.getElementById('contacts');
+    ul.innerHTML = "";
+    for(let i = 0; i< contactList.length; i++)
+    {
+        ul.innerHTML+=`<li>שם: ${contactList[i].name} , טלפון: ${contactList[i].phone}</li>`
+    }
+}
 
+PrintArray();
