@@ -24,7 +24,9 @@ oldList.replaceWith(newList);
 el.telInput.addEventListener('keydown',(event) => 
 {
     const char = event.key;
-    if((char<'0'||char>'9')&&char!='-'&& char !== 'Backspace')
+    const allowedSpecialKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Enter'];
+    const isSpecialKey = allowedSpecialKeys.includes(char);
+    if((char<'0'||char>'9')&&char!='-'&& !isSpecialKey)
         event.preventDefault();
 
 }
