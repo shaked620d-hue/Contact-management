@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>רשימת אנשי קשר</title>
+     <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>רשימת אנשי קשר</h1>
+    <form>
+
+        <label for="name">Name:</label>
+        <input type="text"  name="name" id="name" required> <br><br>
+        <label for="tel">Tel:</label>
+        <input type="tel" name="tel" id="tel" onkeydown="checkTel(event)" maxlength="11" maxlength="10" required> <br><br>
+        <input type="submit" value="הוסף" >
+
+    </form>
+</body>
+</html>
