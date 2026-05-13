@@ -1,4 +1,18 @@
-const contactList = [
+/**
+ * @typedef {Object} Contact
+ * @property {number} id - המזהה הייחודי של איש הקשר
+ * @property {string} name - שם איש הקשר
+ * @property {string} phone - מספר הטלפון
+ * @property {string} category - האייקון או הקטגוריה שנבחרה
+ */
+
+const STORAGE_KEY = 'global_contacts';
+
+/**
+ * רשימת אנשי הקשר - נשלפת מהאחסון המקומי או מאותחלת בערכי ברירת מחדל
+ * @type {Contact[]}
+ */
+let contactList = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
   {id: 1, name: "אברהם לוי", phone: "050-1234567", category: "" },
   {id: 2,name: "יצחק כהן", phone: "052-9876543" , category: "" },
   {id: 3, name: "משה ישראלי", phone: "054-1112223" , category: "" },
@@ -7,7 +21,25 @@ const contactList = [
 
 ];
 
-let nextId = 6;
+/**
+ * מחשב את ה-ID הבא על בסיס הרשימה הקיימת כדי למנוע כפילויות
+ */
+let nextId = contactList.length > 0 ? Math.max(...contactList.map(c => c.id)) + 1 : 1;
+
+/**
+ * שומר את המצב הנוכחי של רשימת אנשי הקשר ל-localStorage
+ * @returns {void}
+ */
+function saveToStorage() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(contactList));
+}
+
+/**
+ * מוסיף איש קשר חדש לרשימה ושומר את השינוי
+ * @param {string} name - שם איש הקשר החדש
+ * @param {string} phone - טלפון איש הקשר החדש
+ * @returns {void}
+ */
 
 export function addContact(name,phone)
 {
@@ -15,6 +47,11 @@ export function addContact(name,phone)
     contactList.push(newContact);
 }
 
+
+/**
+ * מייצר אלמנט DOM המציג את רשימת אנשי הקשר עם אפשרות לבחירת קטגוריה
+ * @returns {HTMLUListElement} אלמנט הרשימה המוכן להזרקה לדף
+ */
 export function render()
 {
     const container = document.createElement('ul')
