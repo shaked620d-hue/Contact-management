@@ -1,33 +1,34 @@
-/* הגדרות כלליות לדף */
+/* הגדרות כלליות */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f4f7f6;
     margin: 0;
     padding: 20px;
-    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 h1 {
-    text-align: center;
     color: #2c3e50;
-    border-bottom: 2px solid #2c3e50;
-    padding-bottom: 10px;
+    margin-bottom: 20px;
 }
 
 /* עיצוב הטופס */
 form {
-    background: #fff;
-    max-width: 400px;
-    margin: 20px auto;
+    background: white;
     padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 30px;
 }
 
 form label {
+    font-weight: bold;
     display: block;
     margin-bottom: 5px;
-    font-weight: bold;
 }
 
 form input[type="text"],
@@ -36,55 +37,115 @@ form input[type="tel"] {
     padding: 10px;
     margin-bottom: 15px;
     border: 1px solid #ddd;
-    border-radius: 4px;
-    box-sizing: border-box; /* מבטיח שהפדינג לא יחרוג מהרוחב */
+    border-radius: 5px;
+    box-sizing: border-box; /* חשוב כדי שה-padding לא יחרוג מהרוחב */
 }
 
 form input[type="submit"] {
     width: 100%;
     padding: 10px;
-    background-color: #2c3e50;
+    background-color: #27ae60;
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
-    font-size: 16px;
-    transition: background-color 0.3s;
+    font-size: 1rem;
+    transition: background 0.3s;
 }
 
 form input[type="submit"]:hover {
-    background-color: #34495e;
+    background-color: #219150;
 }
 
 /* עיצוב רשימת אנשי הקשר */
 #contacts {
-    list-style-type: none;
+    list-style: none;
     padding: 0;
-    max-width: 600px;
-    margin: 30px auto;
+    width: 100%;
+    max-width: 500px;
 }
 
 .contact-item {
-    background: #fff;
+    background: white;
     margin-bottom: 10px;
     padding: 15px;
-    border-right: 5px solid #2c3e50; /* הדגשה בצד ימין (מתאים ל-RTL) */
-    border-radius: 4px;
+    border-radius: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+    border-right: 5px solid #3498db;
 }
 
-.contact-info {
-    flex-grow: 1;
+.contact-item:hover {
+    transform: scale(1.02);
 }
 
-/* עיצוב שדה הבחירה (Select) */
 .category-select {
     padding: 5px;
     border-radius: 4px;
     border: 1px solid #ccc;
-    background-color: #fafafa;
+}
+
+/* עיצוב דף הפרטים (Card) */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.detail-item {
+    margin: 15px 0;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.label {
+    font-weight: bold;
+    color: #7f8c8d;
+    margin-left: 10px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #3498db;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* כפתורי פעולה בתחתית */
+.actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.actions button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
     cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+
+#btn-print { background-color: #34495e; color: white; }
+#btn-clear-all { background-color: #e74c3c; color: white; }
+#btn-close { background-color: #95a5a6; color: white; }
+
+.actions button:hover {
+    opacity: 0.8;
+}
+
+/* הודעת רשימה ריקה */
+.empty-message {
+    color: #bdc3c7;
+    font-style: italic;
 }
