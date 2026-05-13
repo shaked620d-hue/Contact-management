@@ -56,8 +56,7 @@ export function addContact(name,phone)
  * כל פריט ברשימה מהווה קישור לדף הפרטים האישיים.
  * @returns {HTMLUListElement} אלמנט הרשימה המעודכן
  */
-export function render()
-{  
+export function render() {  
     // אם המערך לא קיים או שהוא ריק, נחזיר הודעה פשוטה
     if (!contactList || contactList.length === 0) {
         const emptyMsg = document.createElement('p');
@@ -66,41 +65,49 @@ export function render()
         return emptyMsg;
     }
     
-    const container = document.createElement('ul')
+    const container = document.createElement('ul');
     container.id = 'contacts';
    
     contactList.forEach(contact => {
         const item = document.createElement('li');
         item.className = 'contact-item';
-
-        // הוספת אפשרות לחיצה על כל השורה למעבר לדף הפרטים
         item.style.cursor = 'pointer';
 
- item.innerHTML = `
-        <strong>שם:</strong> ${contact.name} | 
-        <strong>טלפון:</strong> ${contact.phone}
-        <select class="category-select" data-id="${contact.id}">
-            <option value="">בחר קטגוריה...</option>
-            <option value="🏠" ${contact.category === '🏠' ? 'selected' : ''}>משפחה</option>
-            <option value="🤝" ${contact.category === '🤝' ? 'selected' : ''}>חברים</option>
-            <option value="💼" ${contact.category === '💼' ? 'selected' : ''}>עבודה</option>
-        </select>
-    `;
+        // בניית התוכן של הפריט
+        item.innerHTML = `
+            <strong>שם:</strong> ${contact.name} | 
+            <strong>טלפון:</strong> ${contact.phone}
+            <select class="category-select" data-id="${contact.id}">
+                <option value="">בחר קטגוריה...</option>
+                <option value="🏠" ${contact.category === '🏠' ? 'selected' : ''}>משפחה</option>
+                <option value="🤝" ${contact.category === '🤝' ? 'selected' : ''}>חברים</option>
+                <option value="💼" ${contact.category === '💼' ? 'selected' : ''}>עבודה</option>
+            </select>
+        `;
 
-       // אירוע לחיצה על השורה למעבר לדף הפרטים
+        /**
+         * הוספת אירוע לחיצה על השורה למעבר לדף הפרטים.
+         * מכיוון שהוספנו stopPropagation ל-select, לחיצה עליו לא תפעיל את המעבר הזה.
+         */
         item.addEventListener('click', () => {
-            // מעבר לדף הפרטים עם ה-ID בכתובת ה-URL
-            window.location.href = `contactDetails.html.html?id=${contact.id}`;
-        }); 
+            window.location.href = `contactDetails.html?id=${contact.id}`;
+        });
 
-    const select = item.querySelector('.category-select');
-    select.addEventListener('change', (ev)=>{
-        const selectedVal = ev.target.value;
-       const contactId = Number(ev.target.dataset.id);
-        updateContactCategory(contactId, selectedVal);
-    });
-    
-    container.appendChild(item);
+        const select = item.querySelector('.category-select');
+
+        // מניעת מעבר דף בעת לחיצה על תיבת הבחירה (עצירת הבעבוע)
+        select.addEventListener('click', (ev) => {
+            ev.stopPropagation(); 
+        });
+
+        // עדכון הקטגוריה בעת שינוי
+        select.addEventListener('change', (ev) => {
+            const selectedVal = ev.target.value;
+            const contactId = Number(ev.target.dataset.id);
+            updateContactCategory(contactId, selectedVal);
+        });
+        
+        container.appendChild(item);
     });
 
     return container;
@@ -129,4 +136,12 @@ export function updateContactCategory(id, newCategory) {
 
     console.warn(`לא נמצא איש קשר עם מזהה: ${id}`);
     return false;
+}
+
+/**
+ * מוחקת את כל אנשי הקשר מהמערך ומעדכנת את האחסון
+ */
+export function clearAllData() {
+    contactList = [];
+    saveToStorage();
 }
