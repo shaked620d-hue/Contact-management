@@ -83,13 +83,37 @@ export function render()
     const select = item.querySelector('.category-select');
     select.addEventListener('change', (ev)=>{
         const selectedVal = ev.target.value;
-        contact.category = selectedVal;
-        console.log("המערך המעודכן:");
-        console.table(contactList);
+       const contactId = Number(ev.target.dataset.id);
+        updateContactCategory(contactId, selectedVal);
     });
     
     container.appendChild(item);
     });
 
     return container;
+}
+
+/**
+ * מעדכנת קטגוריה של איש קשר ספציפי לפי ה-ID שלו.
+ * הפונקציה מעדכנת את המערך בזיכרון ודוחפת את השינוי לאחסון המקומי.
+ * 
+ * @param {number} id - המזהה הייחודי של איש הקשר לעדכון
+ * @param {string} newCategory - האייקון או שם הקטגוריה החדשה (π.χ. '🏠', '💼')
+ * @returns {boolean} - מחזירה true אם העדכון הצליח, או false אם איש הקשר לא נמצא
+ */
+export function updateContactCategory(id, newCategory) {
+
+    const contact = contactList.find(c => c.id === id);
+
+    if (contact) {
+        contact.category = newCategory;
+
+        saveToStorage();
+
+        console.log(`איש קשר ${id} עודכן לקטגוריה: ${newCategory}`);
+        return true;
+    }
+
+    console.warn(`לא נמצא איש קשר עם מזהה: ${id}`);
+    return false;
 }
