@@ -1,3 +1,5 @@
+//db.js
+
 /**
  * @typedef {Object} Contact
  * @property {number} id - המזהה הייחודי של איש הקשר
@@ -45,13 +47,14 @@ export function addContact(name,phone)
 {
     const newContact = {id: nextId++,name,phone,category: ""};
     contactList.push(newContact);
+    saveToStorage();
 }
 
 
 /**
  * מייצר אלמנט DOM המציג את רשימת אנשי הקשר.
- * אם הרשימה ריקה, יוצג מסר מתאים למשתמש.
- * @returns {HTMLUListElement | HTMLParagraphElement} אלמנט הרשימה או הודעת "אין אנשי קשר"
+ * כל פריט ברשימה מהווה קישור לדף הפרטים האישיים.
+ * @returns {HTMLUListElement} אלמנט הרשימה המעודכן
  */
 export function render()
 {  
@@ -70,6 +73,9 @@ export function render()
         const item = document.createElement('li');
         item.className = 'contact-item';
 
+        // הוספת אפשרות לחיצה על כל השורה למעבר לדף הפרטים
+        item.style.cursor = 'pointer';
+
  item.innerHTML = `
         <strong>שם:</strong> ${contact.name} | 
         <strong>טלפון:</strong> ${contact.phone}
@@ -80,6 +86,13 @@ export function render()
             <option value="💼" ${contact.category === '💼' ? 'selected' : ''}>עבודה</option>
         </select>
     `;
+
+       // אירוע לחיצה על השורה למעבר לדף הפרטים
+        item.addEventListener('click', () => {
+            // מעבר לדף הפרטים עם ה-ID בכתובת ה-URL
+            window.location.href = `contactDetails.html.html?id=${contact.id}`;
+        }); 
+
     const select = item.querySelector('.category-select');
     select.addEventListener('change', (ev)=>{
         const selectedVal = ev.target.value;
