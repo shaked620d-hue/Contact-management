@@ -49,11 +49,20 @@ export function addContact(name,phone)
 
 
 /**
- * מייצר אלמנט DOM המציג את רשימת אנשי הקשר עם אפשרות לבחירת קטגוריה
- * @returns {HTMLUListElement} אלמנט הרשימה המוכן להזרקה לדף
+ * מייצר אלמנט DOM המציג את רשימת אנשי הקשר.
+ * אם הרשימה ריקה, יוצג מסר מתאים למשתמש.
+ * @returns {HTMLUListElement | HTMLParagraphElement} אלמנט הרשימה או הודעת "אין אנשי קשר"
  */
 export function render()
-{
+{  
+    // אם המערך לא קיים או שהוא ריק, נחזיר הודעה פשוטה
+    if (!contactList || contactList.length === 0) {
+        const emptyMsg = document.createElement('p');
+        emptyMsg.textContent = "רשימת אנשי הקשר ריקה.";
+        emptyMsg.className = "empty-message";
+        return emptyMsg;
+    }
+    
     const container = document.createElement('ul')
     container.id = 'contacts';
    
