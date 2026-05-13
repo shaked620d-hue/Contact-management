@@ -1,4 +1,6 @@
-import { addContact,render } from "./db.js";
+//main.js
+import { addContact, render, clearAllData } from "./db.js"; // להוסיף את הייבוא
+
 const el = {
     form: document.querySelector('form'),
     telInput: document.getElementById('tel')
@@ -32,18 +34,31 @@ el.telInput.addEventListener('keydown',(event) =>
 }
 );
 
-//function PrintArray()
-//{
-//    let ul = document.getElementById('contacts');
-//    ul.innerHTML = "";
-//    for(let i = 0; i< contactList.length; i++)
-//    {
-//        ul.innerHTML+=`<li>שם: ${contactList[i].name} , טלפון: ${contactList[i].phone}</li>`
-//    }
-//}
-//
 document.addEventListener('DOMContentLoaded', () => {
-    const initialList = render();
-    const placeholder = document.getElementById('contacts');
-    if (placeholder) placeholder.replaceWith(initialList);
+    const initialList = render(); // יצירת הרשימה
+    const container = document.getElementById('contacts');
+    if (container) {
+        container.replaceWith(initialList); // הזרקה ל-DOM
+    }
 });
+
+function clearAllContacts() {
+    if (confirm("האם אתה בטוח שברצונך למחוק את כל אנשי הקשר?")) {
+        clearAllData(); // קריאה לפונקציה המיוצאת מה-DB
+        location.reload(); 
+    }
+}
+
+// חיבור הכפתורים לפעולות
+document.getElementById('btn-print').addEventListener('click', () => {
+    window.print(); // פעולת הדפסה
+});
+
+document.getElementById('btn-clear-all').addEventListener('click', clearAllContacts);
+
+document.getElementById('btn-close').addEventListener('click', () => {
+    if (confirm("האם לסגור את הלשונית?")) {
+        window.close(); // סגירת האתר (עובד לרוב רק אם הדף נפתח על ידי סקריפט)
+    }
+});
+
